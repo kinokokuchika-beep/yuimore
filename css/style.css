@@ -334,3 +334,6 @@ h1, h2, h3, h4, p { margin: 0; }
   .grid-3 { grid-template-columns: 1fr; }
   .works-grid { grid-template-columns: 1fr; }
 }
+
+/* 縦長の印刷物画像（チラシ）は切らずに全体を見せる */
+img[src$="service-print.jpg"] { object-fit: contain !important; background: #EDCACA; padding: 12px 0; }
