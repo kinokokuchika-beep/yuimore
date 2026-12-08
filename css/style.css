@@ -337,3 +337,40 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* 縦長の印刷物画像（チラシ）は切らずに全体を見せる */
 img[src$="service-print.jpg"] { object-fit: contain !important; background: #EDCACA; padding: 12px 0; }
+
+/* ========== 動き（アニメーション） ========== */
+/* HOME：ふわっと出てくるメインビジュアル */
+@keyframes fvFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fvLogo { from { opacity: 0; transform: translate(-50%, -50%) scale(.94); filter: blur(6px); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; } }
+@keyframes blobFloat { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(18px,-14px) rotate(8deg); } }
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.fv::before { content: ""; position: absolute; inset: 0; background: inherit; animation: heroZoom 8s ease-out both; z-index: 0; }
+.fv > * { z-index: 1; }
+.fv-logo { animation: fvLogo 1.6s .3s ease-out both; }
+.fv-copy1 { animation: fvFade 1.2s 1.1s ease-out both; }
+.fv-copy2 { animation: fvFade 1.2s 1.6s ease-out both; }
+.fv-blob.b1 { animation: blobFloat 9s ease-in-out infinite; }
+.fv-blob.b2 { animation: blobFloat 11s -3s ease-in-out infinite reverse; }
+.fv-blob.b3 { animation: blobFloat 10s -6s ease-in-out infinite; }
+
+/* 下層ページのタイトルもふわっと */
+.page-hero h1, .page-hero .jp, .page-hero .crumb { animation: fvFade 1s ease-out both; }
+.page-hero .jp { animation-delay: .25s; }
+.page-hero .crumb { animation-delay: .45s; }
+
+/* スクロールすると下からふわっと出てくる（JSが .reveal を付ける） */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; transition-delay: var(--d, 0s); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* カードにマウスを乗せると少し浮いて、画像がゆっくり拡大 */
+.service-card, .price-mini, .flow-step { transition: transform .35s ease, box-shadow .35s ease; }
+.service-card:hover, .price-mini:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(83,103,115,.18); }
+.service-card .thumb img { transition: transform .6s ease; }
+.service-card:hover .thumb img { transform: scale(1.06); }
+.home-about .illust img { animation: blobFloat 8s ease-in-out infinite; }
+
+/* 動きを減らす設定の人には動かさない */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
